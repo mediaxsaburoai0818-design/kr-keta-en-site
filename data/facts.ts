@@ -80,6 +80,29 @@ export const FACTS = {
   /** 自家用医薬品（関税庁）: 6本または用法上3か月分 */
   medsBottles: 6,
   medsMonths: 3,
+  /* ── 一時免除の再延長（2026-12-19 確認・ETA言語版 一括作成 okina 12/19）──
+     ⚠️ exemptionUntil（2026-12-31）は英語・de/fr/zh-tw の既存ページが参照しているため値を変えていない。
+        2026-12-19 以降に追加する言語版はこちら（2027-12-31）を使う。
+     出典: k-eta.go.kr 告知「Notice on the Extension of the Temporary K-ETA Exemption」2026-11-23
+       https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884
+       延長期間 2027-01-01〜2027-12-31（KST）・対象＝現在免除中の国・地域（告知は列挙せず旅券スキャン時ポップアップ）
+     免除22か国・地域の一覧（在ベルギー韓国大使館 2024-12-17 告知・出入国外国人政策本部）:
+       https://mofa.go.kr/be-en/brd/m_7440/view.do?seq=748985
+       Australia, Austria, Belgium, Canada, Denmark, Finland, France, Germany, Hong Kong, Italy, Japan, Macao,
+       Netherlands, New Zealand, Norway, Poland, Singapore, Spain, Sweden, Taiwan, UK, US(incl. Guam) */
+  exemptionUntilExtended: "31 December 2027",
+  exemptionUntilExtendedIso: "2027-12-31",
+  exemptionExtensionNoticeUrl: "https://www.k-eta.go.kr/portal/board/viewboarddetail.do?bbsSn=332884",
+  exemptionListUrl: "https://mofa.go.kr/be-en/brd/m_7440/view.do?seq=748985",
+  /** 国籍別の滞在可能期間（k-eta.go.kr「K-ETA eligible countries」ページ・2026-12-19確認）。
+   *  https://www.k-eta.go.kr/portal/guide/viewetaalification.do */
+  stayByCountryUrl: "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
+  stayByCountry: {
+    italy: "90 days", spain: "90 days", chile: "90 days", netherlands: "3 months", belgium: "3 months",
+    sweden: "90 days", poland: "90 days", portugal: "90 days in a row, not exceeding 90 days within 180 days",
+    denmark: "90 days", norway: "90 days", finland: "90 days", czechia: "90 days", greece: "3 months",
+    hungary: "90 days", romania: "90 days", croatia: "90 days", israel: "90 days", brunei: "30 days",
+  },
   updated: "2026-08-17",
   updatedLabel: "17 August 2026",
   /** 申請先。公式（.go.kr）以外に窓口は無いので、CTAは全部ここを指す */

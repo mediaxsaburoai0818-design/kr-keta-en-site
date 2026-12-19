@@ -12,6 +12,9 @@ import { fr } from "./fr";
 import { zhCn } from "./zh-cn";
 import { zhTw } from "./zh-tw";
 
+import { itPractical } from "./it-practical";
+import { itGuides } from "./it-guides";
+import { it } from "./it";
 /**
  * 言語ディレクトリの登録簿。
  * ⚠️ 英語はルート（/）で配信しているのでここには入れない。
@@ -19,6 +22,8 @@ import { zhTw } from "./zh-tw";
  *    「今は不要・2027年から要る」が主役。「今すぐ申請を」に書き換えない。
  * 🚨 簡体字（zh-cn）だけ前提が逆。**中国本土の旅券は韓国のビザ免除対象ではない**ので
  *    K-ETAの適用対象外＝必要なのはビザ。他言語のコピー翻訳にしないこと。
+ * ⚠️ 2026-12-19 追加の16言語（okina 12/19）は免除期限 2027-12-31（F.exemptionUntilExtended）で書いている。
+ *    免除＝it es(スペイン) nl sv pl da no fi ／ 免除外（K-ETA必要）＝es(チリ等) pt cs el hu ro hr he ms。
  */
 /** 入国後の実用ページ（ETA横展開バッチ④・2026-10-12）を各言語の articles の末尾に合流させる。
  *  guides＝英語ページの横展開（2026-11-15・{code}-guides.ts）。言語版の記事の後・実用ページの前に並べる */
@@ -31,6 +36,7 @@ export const LANGS: Record<string, LangContent> = {
   fr: withPractical(fr, frPractical, frGuides),
   "zh-cn": withPractical(zhCn, zhCnPractical, zhCnGuides),
   "zh-tw": withPractical(zhTw, zhTwPractical, zhTwGuides),
+  it: withPractical(it, itPractical, itGuides),
 };
 export const LANG_CODES = Object.keys(LANGS);
 export type { LangContent };

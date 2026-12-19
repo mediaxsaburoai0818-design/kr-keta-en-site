@@ -11,28 +11,31 @@ const langs = readdirSync("data/langs")
   .filter((f) => f.endsWith(".ts") && !f.startsWith("_") && f !== "index.ts" && !f.endsWith("-practical.ts") && !f.endsWith("-guides.ts"))
   .map((f) => {
     const dir = f.replace(/\.ts$/, "");
-    const m = readFileSync(join("data/langs", f), "utf8").match(/htmlLang:\s*"([^"]+)"/);
-    return { dir, htmlLang: m ? m[1] : dir };
+    const src = readFileSync(join("data/langs", f), "utf8");
+    const m = src.match(/htmlLang:\s*"([^"]+)"/);
+    // 右から左の言語（he）は dir="rtl" も入れる（data/langs/{code}.ts の dir: "rtl"）
+    const rtl = /\bdir:\s*"rtl"/.test(src);
+    return { dir, htmlLang: m ? m[1] : dir, rtl };
   });
 
 let fixed = 0;
-function walk(dir, lang) {
+function walk(dir, lang, rtl) {
   for (const e of readdirSync(dir)) {
     const p = join(dir, e);
-    if (statSync(p).isDirectory()) walk(p, lang);
+    if (statSync(p).isDirectory()) walk(p, lang, rtl);
     else if (e.endsWith(".html")) {
       const s = readFileSync(p, "utf8");
       if (s.includes('<html lang="en"')) {
-        writeFileSync(p, s.replace('<html lang="en"', `<html lang="${lang}"`));
+        writeFileSync(p, s.replace('<html lang="en"', rtl ? `<html lang="${lang}" dir="rtl"` : `<html lang="${lang}"`));
         fixed++;
       }
     }
   }
 }
-for (const { dir: d, htmlLang } of langs) {
+for (const { dir: d, htmlLang, rtl } of langs) {
   const dir = join(OUT, d);
   try { statSync(dir); } catch { continue; }
-  walk(dir, htmlLang);
+  walk(dir, htmlLang, rtl);
 }
 console.log(
   `fix-lang-attr: ${langs.map((l) => `${l.dir}→${l.htmlLang}`).join(", ")} / ${fixed}ファイルの <html lang> を修正`,

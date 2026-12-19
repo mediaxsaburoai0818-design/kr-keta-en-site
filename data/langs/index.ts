@@ -39,6 +39,9 @@ import { nor } from "./no";
 import { fiPractical } from "./fi-practical";
 import { fiGuides } from "./fi-guides";
 import { fi } from "./fi";
+import { csPractical } from "./cs-practical";
+import { csGuides } from "./cs-guides";
+import { cs } from "./cs";
 /**
  * 言語ディレクトリの登録簿。
  * ⚠️ 英語はルート（/）で配信しているのでここには入れない。
@@ -69,6 +72,7 @@ export const LANGS: Record<string, LangContent> = {
   da: withPractical(da, daPractical, daGuides),
   no: withPractical(nor, norPractical, norGuides),
   fi: withPractical(fi, fiPractical, fiGuides),
+  cs: withPractical(cs, csPractical, csGuides),
 };
 export const LANG_CODES = Object.keys(LANGS);
 export type { LangContent };

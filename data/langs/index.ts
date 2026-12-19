@@ -54,6 +54,9 @@ import { ro } from "./ro";
 import { hrPractical } from "./hr-practical";
 import { hrGuides } from "./hr-guides";
 import { hr } from "./hr";
+import { hePractical } from "./he-practical";
+import { heGuides } from "./he-guides";
+import { he } from "./he";
 /**
  * 言語ディレクトリの登録簿。
  * ⚠️ 英語はルート（/）で配信しているのでここには入れない。
@@ -89,6 +92,7 @@ export const LANGS: Record<string, LangContent> = {
   hu: withPractical(hu, huPractical, huGuides),
   ro: withPractical(ro, roPractical, roGuides),
   hr: withPractical(hr, hrPractical, hrGuides),
+  he: withPractical(he, hePractical, heGuides),
 };
 export const LANG_CODES = Object.keys(LANGS);
 export type { LangContent };

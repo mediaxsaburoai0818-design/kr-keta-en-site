@@ -18,6 +18,9 @@ import { it } from "./it";
 import { esPractical } from "./es-practical";
 import { esGuides } from "./es-guides";
 import { es } from "./es";
+import { nlPractical } from "./nl-practical";
+import { nlGuides } from "./nl-guides";
+import { nl } from "./nl";
 /**
  * 言語ディレクトリの登録簿。
  * ⚠️ 英語はルート（/）で配信しているのでここには入れない。
@@ -41,6 +44,7 @@ export const LANGS: Record<string, LangContent> = {
   "zh-tw": withPractical(zhTw, zhTwPractical, zhTwGuides),
   it: withPractical(it, itPractical, itGuides),
   es: withPractical(es, esPractical, esGuides),
+  nl: withPractical(nl, nlPractical, nlGuides),
 };
 export const LANG_CODES = Object.keys(LANGS);
 export type { LangContent };
